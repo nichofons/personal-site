@@ -6,13 +6,13 @@ export const site = {
   tagline:
     'Software engineer (7 yrs) working where networking, graphics, and developer tools meet. I build fast, observable systems — and the tools engineers use to debug them.',
   // Shown as a badge on the home page. Set to '' to hide.
-  status: 'Open to Software Engineer II / Senior roles',
+  status: '', // e.g. 'Open to Software Engineer II / Senior roles'
   location: 'City, Country · Open to remote',
   email: 'you@example.com',
   resume: '/resume.pdf', // drop your PDF at public/resume.pdf
   links: {
-    github: 'https://github.com/your-handle',
-    linkedin: 'https://www.linkedin.com/in/your-handle',
+    github: 'https://github.com/nichofons',
+    linkedin: 'https://www.linkedin.com/in/nickfonseca/',
   },
   focus: ['Networking', 'Graphics', 'Developer tools'],
 };

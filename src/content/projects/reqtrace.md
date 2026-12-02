@@ -2,7 +2,7 @@
 title: "reqtrace"
 summary: "A CLI that breaks an HTTP request into DNS, TCP, TLS, time-to-first-byte and download phases, and draws a waterfall in your terminal."
 stack: ["Go", "net/http/httptrace", "CLI"]
-repo: "https://github.com/your-handle/reqtrace"
+repo: "https://github.com/nichofons/reqtrace"
 order: 1
 draft: true
 ---
