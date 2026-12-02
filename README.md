@@ -1,6 +1,6 @@
 # Personal site
 
-A static personal site for a software engineering job search, built with [Astro](https://astro.build).
+A static personal site for a software engineer, built with [Astro](https://astro.build).
 
 ## Run it locally
 
