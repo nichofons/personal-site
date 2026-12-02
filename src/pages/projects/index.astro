@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { isPublished } from '../../utils';
+
+const projects = (await getCollection('projects', isPublished)).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Projects" description="Side projects in networking, graphics, and developer tools.">
+  <h1>Projects</h1>
+  <p class="muted">Small tools and experiments, mostly where networking, graphics, and developer tools meet.</p>
+  <div class="cards" style="margin-top:2rem">{projects.map((entry) => <ProjectCard entry={entry} />)}</div>
+</Base>

@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+---
+
+<Base title="About" description={`About ${site.name}: background, what I work on, and what I'm looking for.`}>
+  <article class="prose">
+    <h1>About</h1>
+
+    <!-- TODO: 2–3 short paragraphs. Who you are, what you work on, what you enjoy about it. -->
+    <p>
+      I'm a software engineer with 7 years of experience, mostly in networking, graphics, and developer
+      tooling. <em>[Add one or two sentences on the kinds of systems you've built and the scale they ran at.]</em>
+    </p>
+    <p>
+      <em>[What draws you to this work: e.g. the satisfaction of making a slow system fast, or of building the
+      tool that makes a hard bug obvious.]</em>
+    </p>
+
+    <h2>What I'm looking for</h2>
+    <ul>
+      <li><strong>Role:</strong> Software Engineer II / Senior Software Engineer</li>
+      <li><strong>Areas:</strong> networking, graphics / rendering, developer tools and infrastructure</li>
+      <li><strong>Location:</strong> {site.location}</li>
+      <!-- TODO: optional, e.g. company size, product area, languages you want to use -->
+    </ul>
+
+    <h2>Skills</h2>
+    <!-- TODO: keep this short; let the work and projects carry it. -->
+    <ul>
+      <li><strong>Languages:</strong> [e.g. C++, Go, Rust, TypeScript, Python]</li>
+      <li><strong>Networking:</strong> [e.g. TCP/IP, HTTP/2–3, QUIC, TLS, load balancing, packet analysis]</li>
+      <li><strong>Graphics:</strong> [e.g. Vulkan, WebGPU, OpenGL, shaders, GPU profiling]</li>
+      <li><strong>Tooling:</strong> [e.g. CLIs, profilers, IDE extensions, build systems, CI]</li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p>
+      The best way to reach me is <a href={`mailto:${site.email}`}>{site.email}</a>. You can also find me on
+      <a href={site.links.github}>GitHub</a> and <a href={site.links.linkedin}>LinkedIn</a>, or grab my
+      <a href={site.resume}>resume (PDF)</a>.
+    </p>
+  </article>
+</Base>
