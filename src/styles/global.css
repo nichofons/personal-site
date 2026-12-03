@@ -13,13 +13,13 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f1115;
+    --bg: #07080a;
     --fg: #e6e8eb;
     --muted: #9aa1ad;
-    --border: #262a33;
-    --card: #161920;
+    --border: #22262e;
+    --card: #0f1115;
     --accent: #6ea8fe;
-    --accent-fg: #0f1115;
+    --accent-fg: #07080a;
   }
 }
 
