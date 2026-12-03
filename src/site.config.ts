@@ -4,7 +4,7 @@ export const site = {
   title: 'Software Engineer',
   // One-line positioning statement shown on the home page and in search results.
   tagline:
-    'Software engineer (7 yrs) working where networking, graphics, and developer tools meet. I build fast, observable systems — and the tools engineers use to debug them.',
+    'Software engineer (7 yrs) building high-performance systems across networking, graphics, and AI/ML. I care about speed, reliability, and making complex systems easy to understand and debug.',
   // Shown as a badge on the home page. Set to '' to hide.
   status: '', // e.g. 'Open to Software Engineer II / Senior roles'
   location: 'Redmond, WA',
