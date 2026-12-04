@@ -7,6 +7,8 @@ order: 1
 draft: false
 ---
 
+import FaceCompletionDemo from '../../components/demos/FaceCompletionDemo.astro';
+
 **Paper:** [Face Completion with Multi-Output Estimators (IEEE Xplore)](https://ieeexplore.ieee.org/document/10041640)
 
 ![Faces from the test set. Each row starts with the original, then shows each model's guess for the bottom half.](/projects/fcwmoe-completions.png)
@@ -50,6 +52,11 @@ had little training here and was built to offer several possible completions, no
 guess. Their low scores come from predicting a blurry "average" face, which per-pixel error
 rewards. The decision tree and 1-NN copy one real face, so they look sharper but score worse.
 The main lesson: MAE and MSE are poor ways to judge whether a filled-in face looks right.
+
+Try it yourself: compare the sharp but wrong guesses from the decision tree and 1-NN with the
+blurry averages from the random forest and 15-NN.
+
+<FaceCompletionDemo />
 
 ## What didn't work
 
