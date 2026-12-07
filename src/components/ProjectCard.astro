@@ -1,0 +1,12 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { entry: CollectionEntry<'projects'> }
+const { entry } = Astro.props;
+const d = entry.data;
+---
+
+<a class="card" href={`/projects/${entry.id}/`}>
+  <h3>{d.title}{d.draft && <span class="draft-flag">DRAFT</span>}</h3>
+  <p>{d.summary}</p>
+  <div class="tags">{d.stack.map((s) => <span class="tag">{s}</span>)}</div>
+</a>

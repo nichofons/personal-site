@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { isPublished } from '../../utils';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('work', isPublished);
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+
+<Base title={d.title} description={d.summary} type="article">
+  <a class="back" href="/work/">← Selected work</a>
+  <article class="prose">
+    <p class="muted" style="margin:0">{d.area} · {d.company} · {d.role} · {d.period}</p>
+    <h1>{d.title}</h1>
+    {d.impact && <p class="impact">→ {d.impact}</p>}
+    <Content />
+  </article>
+</Base>

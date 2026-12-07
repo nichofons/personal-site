@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+---
+
+<Base title="About" description={`About ${site.name}: background, experience, and what I work on.`}>
+  <article class="prose">
+    <h1>About</h1>
+
+    <p>
+      I'm a software engineer with 7 years of experience building high-performance systems across
+      networking, graphics, and AI/ML. At Meta I build display features for XR devices, and the prototypes
+      and user-study software that vision scientists use to evaluate them. That work has supported 25+
+      studies with over 1,000 participants, and research recognized at SIGGRAPH Asia.
+    </p>
+    <p>
+      Before that I spent four years at Qualcomm, working on a hardware-in-the-loop simulator for OneWeb's
+      600+ satellite internet constellation, wireless VR traffic tooling for Snapdragon chips, and modem
+      logging infrastructure. I studied computer engineering at Purdue, and machine learning and computer
+      vision in graduate school at Cal State Fullerton, where I published
+      <a href="/projects/fcwmoe/">research on face completion</a>.
+    </p>
+
+    <h2>Experience</h2>
+    <ul>
+      <li>
+        <strong>Systems Engineer, Meta</strong> · Redmond, WA · Oct 2023 – Present<br />
+        Display features and research prototypes for XR devices; lead of a 3-person research tools team.
+        <a href="/work/">Case studies →</a>
+      </li>
+      <li>
+        <strong>Software Engineer, Qualcomm</strong> · San Diego, CA · Feb 2018 – Mar 2022<br />
+        Satellite network simulation, wireless VR traffic tooling, modem logging, and Android kernel integration.
+      </li>
+    </ul>
+
+    <h2>Education</h2>
+    <ul>
+      <li>
+        <strong>M.S. Computer Science</strong> (paused to join Meta), California State University, Fullerton ·
+        2022–2023<br />
+        Publication: <a href="/projects/fcwmoe/">Face Completion with Multi-Output Estimators</a>.
+        Coursework in advanced networking, computer graphics, machine learning, neural networks, and backend
+        engineering.
+      </li>
+      <li>
+        <strong>B.S. Computer Engineering</strong>, Purdue University · 2017<br />
+        Project manager for 3 years of a 25-person team building assistive technology for the Indiana School
+        for the Blind and Visually Impaired; technical lead on a talking instrument tuner and an IoT
+        braille-to-text transcriber.
+      </li>
+    </ul>
+
+    <h2>Skills</h2>
+    <ul>
+      <li><strong>Languages:</strong> Python, C/C++, C#, Rust, MATLAB</li>
+      <li><strong>Graphics &amp; XR:</strong> Unity, Godot, OpenXR, HLSL</li>
+      <li><strong>AI / ML:</strong> PyTorch, scikit-learn, pandas, NumPy, Jupyter, XGBoost, Claude Code</li>
+      <li><strong>Testing &amp; tools:</strong> unit testing, profiling, Wireshark, ADB</li>
+      <li><strong>Version control:</strong> Git, Mercurial/Sapling, Perforce, SVN</li>
+      <li><strong>Process:</strong> Agile, Scrum, Jira</li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p>
+      The best way to reach me is <a href={`mailto:${site.email}`}>{site.email}</a>. You can also find me on
+      <a href={site.links.github}>GitHub</a> and <a href={site.links.linkedin}>LinkedIn</a>, or grab my
+      <a href={site.resume}>resume (PDF)</a>.
+    </p>
+  </article>
+</Base>

@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { isPublished } from '../../utils';
+
+const work = (await getCollection('work', isPublished)).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Selected work" description="Case studies from my work in networking, graphics, and developer tools.">
+  <h1>Selected work</h1>
+  <p class="muted">Case studies from my professional work: the problem, the constraints, what I decided, and what happened.</p>
+  <div class="cards" style="margin-top:2rem">{work.map((entry) => <WorkCard entry={entry} />)}</div>
+</Base>

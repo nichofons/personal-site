@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { entry: CollectionEntry<'work'> }
+const { entry } = Astro.props;
+const d = entry.data;
+---
+
+<a class="card" href={`/work/${entry.id}/`}>
+  <div class="card-meta">
+    <span>{d.area} · {d.company}</span>
+    <span>{d.period}</span>
+  </div>
+  <h3 style="margin-top:0.35rem">
+    {d.title}{d.draft && <span class="draft-flag">DRAFT</span>}
+  </h3>
+  <p>{d.summary}</p>
+  {d.impact && <div class="impact" style="margin-top:0.5rem">→ {d.impact}</div>}
+</a>
