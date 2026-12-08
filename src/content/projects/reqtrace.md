@@ -7,8 +7,7 @@ order: 1
 draft: true
 ---
 
-<!-- Add a demo GIF: put it in public/projects/reqtrace.gif and uncomment. -->
-<!-- ![reqtrace demo](/projects/reqtrace.gif) -->
+![reqtrace in a terminal: a colored waterfall for one request to go.dev, then p50 and p95 per phase over 10 runs](/projects/reqtrace-demo.svg)
 
 ## Why
 
@@ -17,14 +16,35 @@ you, but the output is hard to read at a glance and harder to compare across run
 
 ## What it does
 
+A real run against go.dev:
+
 ```text
-$ reqtrace https://example.com
-DNS        ██                      12 ms
-TCP          ███                   18 ms
-TLS             ██████             41 ms
-TTFB                  ████████     55 ms
-Download                      █     6 ms
-Total                             132 ms
+$ reqtrace go.dev
+GET https://go.dev/ · 200 OK · HTTP/2.0 · TLS 1.3 · 216.239.36.21:443 · 63.6 kB
+
+DNS        ██████████                                  48 ms
+TCP                  ████                              23 ms
+TLS                      ██████████                    49 ms
+TTFB                               ███████████████     75 ms
+Download                                          █     6 ms
+Total                                                 201 ms
+```
+
+Repeating it ten times gives the typical (p50) and slow-case (p95) cost of each phase.
+DNS drops to under a millisecond after the first run because the operating system caches
+the answer, while the server's response time (TTFB) has the widest spread:
+
+```text
+$ reqtrace -n 10 go.dev
+GET https://go.dev/ · 200 OK · HTTP/2.0 · 10 runs
+
+           p50 waterfall                                 p50      p95
+DNS        █                                          0.5 ms     5 ms
+TCP        ██████                                      19 ms    26 ms
+TLS              █████████                             29 ms    43 ms
+TTFB                      ████████████████████████     75 ms   146 ms
+Download                                          █     5 ms     9 ms
+Total                                                 133 ms   216 ms
 ```
 
 - Colored waterfall of each phase
