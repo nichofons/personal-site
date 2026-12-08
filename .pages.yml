@@ -1,0 +1,212 @@
+# Pages CMS configuration (https://pagescms.org/docs/configuration/).
+# Fields mirror the zod schemas in src/content.config.ts: keep the two in sync.
+#
+# Bodies use a plain `code` editor (Markdown / MDX source), not `rich-text`,
+# so saving from the CMS never rewrites hand-wrapped Markdown, HTML comments,
+# or MDX imports and components.
+#
+# A Pages CMS collection matches one file extension, taken from its `filename`
+# template. The .md collections below therefore don't list .mdx files; the
+# only .mdx entry (projects/fcwmoe.mdx) has its own "Projects (MDX)" collection.
+
+media:
+  input: public
+  output: /
+
+settings:
+  content:
+    # Keep any front matter keys not described below instead of deleting them.
+    merge: true
+
+components:
+  draft:
+    type: boolean
+    label: Draft
+    description: Drafts show in `npm run dev` but are left out of the production build.
+    default: false
+  order:
+    type: number
+    label: Order
+    description: Sort order (lower first).
+    default: 0
+  url:
+    type: string
+    pattern:
+      regex: '^https?://\S+$'
+      message: Use a full URL starting with https://
+  markdownBody:
+    type: code
+    label: Body
+    options:
+      format: markdown
+
+content:
+  - name: blog
+    label: Blog
+    type: collection
+    path: src/content/blog
+    filename: '{primary}.md'
+    view:
+      fields: [title, date, draft]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+        default: []
+      - name: draft
+        component: draft
+      - name: body
+        component: markdownBody
+
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    filename: '{primary}.md'
+    view:
+      fields: [title, order, draft]
+      sort: [order, title]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+      - name: stack
+        label: Stack
+        type: string
+        list: true
+        required: true
+      - name: repo
+        label: Repository URL
+        component: url
+        description: Optional. Leave empty if the source isn't public.
+      - name: demo
+        label: Demo URL
+        component: url
+        description: Optional.
+      - name: order
+        component: order
+      - name: draft
+        component: draft
+      - name: body
+        component: markdownBody
+
+  - name: projects-mdx
+    label: Projects (MDX)
+    type: collection
+    path: src/content/projects
+    filename: '{primary}.mdx'
+    description: Project pages that embed components. The body is MDX source; keep the import lines and component tags intact.
+    operations:
+      create: false
+    view:
+      fields: [title, order, draft]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+      - name: stack
+        label: Stack
+        type: string
+        list: true
+        required: true
+      - name: repo
+        label: Repository URL
+        component: url
+        description: Optional. Leave empty if the source isn't public.
+      - name: demo
+        label: Demo URL
+        component: url
+        description: Optional.
+      - name: order
+        component: order
+      - name: draft
+        component: draft
+      - name: body
+        label: Body (MDX)
+        type: code
+        options:
+          format: mdx
+
+  - name: work
+    label: Selected Work
+    type: collection
+    path: src/content/work
+    filename: '{primary}.md'
+    view:
+      fields: [title, company, order, draft]
+      sort: [order, title]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+      - name: company
+        label: Company
+        type: string
+        required: true
+      - name: role
+        label: Role
+        type: string
+        required: true
+      - name: period
+        label: Period
+        type: string
+        required: true
+        description: For example `2023–Present`.
+      - name: area
+        label: Area
+        type: select
+        required: true
+        options:
+          values:
+            - Systems
+            - AI/ML
+            - Networking
+            - Graphics
+            - Assistive technology
+            - Education
+            - Developer tools
+            - Other
+      - name: impact
+        label: Impact
+        type: string
+        description: Optional. One headline metric, e.g. `p99 latency −40%`.
+      - name: order
+        component: order
+      - name: draft
+        component: draft
+      - name: body
+        component: markdownBody
