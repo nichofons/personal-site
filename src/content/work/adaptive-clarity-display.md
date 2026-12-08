@@ -1,15 +1,16 @@
 ---
-title: "Prototyping an adaptive-clarity display for XR"
-summary: "Lead prototype engineer for a vision science research team developing a display feature that keeps XR images clear as lighting changes."
-company: "Meta"
-role: "Systems Engineer"
-period: "2023–Present"
-area: "Graphics"
-impact: "Perceived quality equal to a 45–59% brighter display"
+title: Prototyping an adaptive-clarity display for XR
+summary: >-
+  Lead prototype engineer for a vision science research team developing a
+  display feature that keeps XR images clear as lighting changes.
+company: Meta
+role: Systems Engineer
+period: 2023–Present
+area: Graphics
+impact: Perceived quality equal to a 45–59% brighter display
 order: 1
 draft: false
 ---
-
 <!--
 To make this stronger, add 2–3 sentences under "Key decisions" on the hardest
 technical tradeoff in the prototype (latency, rendering pipeline, hardware
@@ -28,6 +29,8 @@ I was the lead prototype engineer working alongside the researchers. I built the
 working Unity prototypes on Meta hardware. They used these prototypes to develop
 the feature and evaluate it with real participants. I provided support throughout
 the user study process.
+
+A key win was keeping frame time under 4ms despite the heavy processing load on very light hardware. This enabled the full processing suite to be used.
 
 ## Result
 
