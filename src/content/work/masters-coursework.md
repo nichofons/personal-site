@@ -1,15 +1,17 @@
 ---
-title: "M.S. Computer Science: networking, graphics, and machine learning"
-summary: "Graduate coursework in advanced networking, computer graphics, machine learning, neural networks, and backend engineering, plus published research on face completion. Paused to join Meta."
-company: "California State University, Fullerton"
-role: "M.S. Computer Science"
-period: "2022–2023"
-area: "Education"
+title: "Graduate Studies: networking, graphics, and machine learning"
+summary: >-
+  Graduate coursework in advanced networking, computer graphics, machine
+  learning, neural networks, and backend engineering, plus published research on
+  face completion. Paused to join Meta.
+company: California State University, Fullerton
+role: Computer Science Department
+period: 2022–2023
+area: Education
 impact: "Published: Face Completion with Multi-Output Estimators"
 order: 4
 draft: false
 ---
-
 ## Coursework
 
 - **Advanced Networking**
