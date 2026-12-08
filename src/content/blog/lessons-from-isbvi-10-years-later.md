@@ -10,8 +10,20 @@ draft: true
 
 ## My role
 
-### Project management lessons
+### Running a team that turns over every semester
 
-### Technical details
+## Building the devices
+
+### The talking instrument tuner
+
+### The braille-to-text transcriber
 
 ## Lessons learned, 10 years later
+
+### Technical leadership
+
+### Project management
+
+### Assistive technology
+
+### What I'd build today
