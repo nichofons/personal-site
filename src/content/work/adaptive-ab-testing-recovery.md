@@ -1,15 +1,16 @@
 ---
-title: "Crash recovery for an ML-driven adaptive testing library"
-summary: "Added stop and cold-restart support to an internal ML-driven A/B testing library, so crashed study sessions resume mid-study instead of starting over."
-company: "Meta"
-role: "Systems Engineer"
-period: "2023–Present"
-area: "AI/ML"
-impact: "Crashed sessions resume mid-study"
+title: Crash recovery for an ML-driven adaptive testing library
+summary: >-
+  Added stop and cold-restart support to an internal ML-driven A/B testing
+  library, so crashed study sessions resume mid-study instead of starting over.
+company: Meta
+role: Systems Engineer
+period: 2023–Present
+area: AI/ML
+impact: Crashed sessions resume mid-study
 order: 3
 draft: false
 ---
-
 <!--
 To make this stronger, add a sentence on how you verified that a rebuilt
 model state matched the original (tests, replaying histories, etc.).
@@ -26,7 +27,7 @@ went with it.
 
 I extended the library with **stop and cold-restart** support. On restart, it
 rebuilds the adaptive model's state from the participant's recorded history, then
-continues where the session left off.
+continues where the session left off. Created and ran a suite of tests with mock user data to ensure the model's state matched the expected state.
 
 ## Result
 
