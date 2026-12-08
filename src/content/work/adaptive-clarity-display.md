@@ -19,9 +19,7 @@ interface). Keep it to what's already public.
 
 ## Context
 
-A vision science research team at Meta was developing an adaptive-clarity display
-feature for XR devices: one that keeps images looking good as lighting conditions
-change around the user.
+A vision science research team had an algorithm for adaptive-clarity on XR displays. There was an urgent need to get a prototype of this algorithm up and running of Meta hardware. The prototype was necessary to discern how well the algorithm improved user satisfaction with image clarity in changing lighting conditions.
 
 ## My role
 
