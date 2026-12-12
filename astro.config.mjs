@@ -4,8 +4,8 @@ import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
 
 export default defineConfig({
-  // TODO: replace with your real domain before deploying (used for sitemap + social cards)
-  site: 'https://example.com',
+  // Public URL, used for the sitemap and canonical/social links. Must match public/CNAME.
+  site: 'https://nicofonseca.online',
   integrations: [mdx(), sitemap()],
   server: { port: Number(process.env.PORT) || 4321 },
   markdown: {
