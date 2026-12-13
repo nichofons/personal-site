@@ -1,6 +1,7 @@
 # Personal site
 
 A static personal site for a software engineer, built with [Astro](https://astro.build).
+Live at **[nicofonseca.online](https://nicofonseca.online)**, deployed to GitHub Pages on every push to `main`.
 
 ## Run it locally
 
