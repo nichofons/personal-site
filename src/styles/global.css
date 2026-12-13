@@ -34,7 +34,7 @@ body {
 .container { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
 /* Space below the header. Uses main.container so .container's padding doesn't reset it.
    The home page leaves it out: its hero has its own top padding. */
-main.container:not(.home) { padding-top: 2.5rem; }
+main.container:not(.home) { padding-top: 1.25rem; }
 
 a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
