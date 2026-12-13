@@ -35,6 +35,11 @@ body {
 /* Space below the header. Uses main.container so .container's padding doesn't reset it.
    The home page leaves it out: its hero has its own top padding. */
 main.container:not(.home) { padding-top: 1.25rem; }
+/* Space above the footer on every page. The last element's own bottom margin is dropped
+   so the gap is the same 20px whether a page ends in a paragraph or a card list. */
+main.container { padding-bottom: 1.25rem; }
+main.container > :last-child,
+main.container > :last-child > :last-child { margin-bottom: 0; }
 
 a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
