@@ -50,7 +50,7 @@ const personLd = {
   </head>
   <body>
     <Header />
-    <main class="container">
+    <main class:list={['container', { home: isHome }]}>
       <slot />
     </main>
     <Footer />
