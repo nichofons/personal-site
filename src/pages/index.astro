@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import WorkCard from '../components/WorkCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PostList from '../components/PostList.astro';
+import About from '../components/About.astro';
 import { site } from '../site.config';
 import { isPublished } from '../utils';
 
@@ -15,38 +16,68 @@ const posts = (await getCollection('blog', isPublished))
 ---
 
 <Base>
-  <section class="hero">
-    {site.status && <span class="badge">{site.status}</span>}
-    <h1 style="margin-top:1rem">{site.name}</h1>
-    <p class="muted" style="margin:0">{site.title} · {site.location}</p>
-    <p class="tagline">{site.tagline}</p>
-    <div class="tags">{site.focus.map((f) => <span class="tag">{f}</span>)}</div>
-    <div class="actions">
-      <a class="btn primary" href={site.resume}>Resume (PDF)</a>
-      <a class="btn" href={`mailto:${site.email}`}>Get in touch</a>
-      <a class="btn" href={site.links.github}>GitHub</a>
+  <section class="hero" id="top">
+    <div class="container">
+      {site.status && <span class="badge">{site.status}</span>}
+      <h1>{site.name}</h1>
+      <p class="role">{site.title} · {site.location}</p>
+      <p class="tagline">{site.tagline}</p>
+      <div class="tags">{site.focus.map((f) => <span class="tag">{f}</span>)}</div>
+      <div class="actions">
+        <a class="btn primary" href="#work">See my work</a>
+        <a class="btn" href={site.resume}>Resume (PDF)</a>
+      </div>
     </div>
   </section>
 
   {work.length > 0 && (
-    <section>
-      <h2>Selected work</h2>
-      <div class="cards">{work.map((entry) => <WorkCard entry={entry} />)}</div>
+    <section class="band" id="work">
+      <div class="container">
+        <h2>Selected work</h2>
+        <p class="lead">Case studies from my professional work: the problem, the constraints, what I decided, and what happened.</p>
+        <div class="cards">{work.map((entry) => <WorkCard entry={entry} />)}</div>
+      </div>
     </section>
   )}
 
   {projects.length > 0 && (
-    <section>
-      <h2>Projects</h2>
-      <div class="cards">{projects.map((entry) => <ProjectCard entry={entry} />)}</div>
+    <section class="band" id="projects">
+      <div class="container">
+        <h2>Projects</h2>
+        <p class="lead">Small tools and experiments, mostly where networking, graphics, and developer tools meet.</p>
+        <div class="cards">{projects.map((entry) => <ProjectCard entry={entry} />)}</div>
+      </div>
     </section>
   )}
 
   {posts.length > 0 && (
-    <section>
-      <h2>Writing</h2>
-      <PostList posts={posts} />
-      <p><a href="/blog/">All posts →</a></p>
+    <section class="band" id="blog">
+      <div class="container narrow">
+        <h2>Blog</h2>
+        <p class="lead">Notes on networking, graphics, and the tools engineers use to debug them.</p>
+        <PostList posts={posts} />
+        <p><a href="/blog/">All posts →</a></p>
+      </div>
     </section>
   )}
+
+  <section class="band" id="about">
+    <div class="container">
+      <h2>About</h2>
+      <About />
+    </div>
+  </section>
+
+  <section class="band contact" id="contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <p class="lead">The best way to reach me is email.</p>
+      <p class="email"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <div class="actions">
+        <a class="btn" href={site.links.github} rel="me">GitHub</a>
+        <a class="btn" href={site.links.linkedin} rel="me">LinkedIn</a>
+        <a class="btn" href={site.resume}>Resume (PDF)</a>
+      </div>
+    </div>
+  </section>
 </Base>

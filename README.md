@@ -21,7 +21,7 @@ npm run preview  # serve the production build
 | Name, tagline, status badge, email, links | `src/site.config.ts` |
 | Domain (sitemap, canonical URLs, social cards) | `astro.config.mjs` → `site`, and `public/robots.txt` |
 | Resume | add `public/resume.pdf` |
-| About page | `src/pages/about.astro` |
+| Home page sections and their order | `src/pages/index.astro` (menu links: `src/components/Header.astro`) |
 | Work case studies | `src/content/work/*.md` |
 | Projects | `src/content/projects/*.md` |
 | Blog posts | `src/content/blog/*.md` |

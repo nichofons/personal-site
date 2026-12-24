@@ -1,22 +1,28 @@
 ---
+import { getCollection } from 'astro:content';
 import { site } from '../site.config';
+import { isPublished } from '../utils';
 
+// Each link jumps to a section of the home page. Blog appears once a post is published.
+const hasPosts = (await getCollection('blog', isPublished)).length > 0;
 const nav = [
-  { href: '/work/', label: 'Work' },
-  { href: '/projects/', label: 'Projects' },
-  { href: '/blog/', label: 'Blog' },
-  { href: '/about/', label: 'About' },
+  { id: 'work', label: 'Work' },
+  { id: 'projects', label: 'Projects' },
+  ...(hasPosts ? [{ id: 'blog', label: 'Blog' }] : []),
+  { id: 'about', label: 'About' },
+  { id: 'contact', label: 'Contact' },
 ];
 const path = Astro.url.pathname;
 ---
 
 <header class="site-header">
   <div class="container">
-    <a class="brand" href="/">{site.name}</a>
-    <nav class="nav" aria-label="Main">
+    <a class="brand" href="/#top">{site.name}</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
       {
         nav.map((item) => (
-          <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
+          <a href={`/#${item.id}`} data-section={item.id} aria-current={path.startsWith(`/${item.id}/`) ? 'true' : undefined}>
             {item.label}
           </a>
         ))
@@ -25,3 +31,53 @@ const path = Astro.url.pathname;
     </nav>
   </div>
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const toggle = header.querySelector<HTMLButtonElement>('.nav-toggle')!;
+  const links = [...header.querySelectorAll<HTMLAnchorElement>('a[data-section]')];
+
+  // Small screens: the menu opens under the bar and closes after a choice.
+  const setOpen = (open: boolean) => {
+    header.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  toggle.addEventListener('click', () => setOpen(!header.classList.contains('open')));
+  header.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a')) setOpen(false);
+  });
+  header.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header.classList.contains('open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  // Home page: highlight the section being read.
+  const sections = links
+    .map((link) => ({ link, el: document.getElementById(link.dataset.section!) }))
+    .filter((s): s is { link: HTMLAnchorElement; el: HTMLElement } => s.el !== null);
+
+  if (sections.length > 0) {
+    let queued = false;
+    const highlight = () => {
+      queued = false;
+      const line = window.innerHeight * 0.35;
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const current = atEnd ? sections.at(-1) : sections.findLast((s) => s.el.getBoundingClientRect().top <= line);
+      for (const s of sections) {
+        if (s === current) s.link.setAttribute('aria-current', 'true');
+        else s.link.removeAttribute('aria-current');
+      }
+    };
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(highlight);
+      }
+    };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    highlight();
+  }
+</script>
