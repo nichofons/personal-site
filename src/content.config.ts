@@ -1,5 +1,6 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 // Drafts (draft: true) show up in `npm run dev` but are left out of the production build.
 
@@ -36,8 +37,8 @@ const projects = defineCollection({
     title: z.string(),
     summary: z.string(),
     stack: z.array(z.string()),
-    repo: z.string().url().optional(),
-    demo: z.string().url().optional(),
+    repo: z.url().optional(),
+    demo: z.url().optional(),
     order: z.number().default(0),
     draft: z.boolean().default(false),
   }),
